@@ -38,7 +38,7 @@ flowchart TD
 | Download | Official Wikipedia data (pinned API revisions for the step 1 answer catalog; dump is an option for broader training) | Raw file |
 | Clean | Raw file | Ordered sections and paragraphs, internal links and pinned source metadata, without markup, tables or references |
 | Filter | Clean text | Articles on Japanese history |
-| Split | Filtered articles | Passages with title, section and link |
+| Split | Cleaned in-scope articles | One complete paragraph per passage, with deterministic ID, source revision, title, section and link ([0023](decisions/0023-paragraph-as-passage.md)) |
 | Train Network 1 | English Wikipedia text | Embedding table |
 | Train Network 2 | Human ratings | Ranker weights |
 | Evaluate | Test questions | Scoreboard for the version |

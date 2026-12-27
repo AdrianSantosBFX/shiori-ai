@@ -249,3 +249,7 @@ citation_templates = [
     "efn", "refn", "r", "rp", "citation", "citation needed", "cn",
     "reflist", "notelist", "refbegin", "refend", "clarify", "verification needed",
 ]
+
+[passages]
+input_dir = "data/processed"
+output_dir = "data/processed"

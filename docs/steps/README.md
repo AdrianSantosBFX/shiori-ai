@@ -4,7 +4,7 @@ Shiori is built in steps. Each step ends with a small, complete and measured sta
 
 | Step | Subject | What the AI does | Status |
 |---|---|---|---|
-| [1](step-1-unification-of-japan.md) | Unification of Japan (1467–1615) | Finds a passage and recommends its article | Planned |
+| [1](step-1-unification-of-japan.md) | Unification of Japan (1467-1615) | Finds a passage and recommends its article | In progress (v0.1) |
 
 Further steps are defined after step 1 is measured, because its results show what is worth doing next.
 
