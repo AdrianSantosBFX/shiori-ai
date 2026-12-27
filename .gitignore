@@ -1,0 +1,19 @@
+# Local Python environment and generated caches
+/.venv/
+__pycache__/
+*.py[cod]
+/.pytest_cache/
+/.ruff_cache/
+
+# Downloaded and reproducible data
+/data/raw/
+/data/processed/
+
+# Release artifacts
+/packages/
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key

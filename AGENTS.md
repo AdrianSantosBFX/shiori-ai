@@ -1,0 +1,115 @@
+# AGENTS.md: instructions for Codex
+
+## The project in one paragraph
+
+Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
+
+**Current status:** mostly documentation. The only code is `pipeline/download.py`, which collects article introductions from the Wikipedia API. It covers Japanese history in general and is **not yet adapted to step 1**, which needs the full text of a reviewed list of articles.
+
+```
+python pipeline/download.py --contact you@example.com --max-articles 100
+```
+
+Record new commands in this file as they appear.
+
+## Local environment setup (Windows PowerShell)
+
+Run from the project root. Initialize Git only once and create the isolated Python environment before running the pipeline.
+
+```powershell
+git init -b main
+python -m venv .venv
+.\.venv\Scripts\python.exe --version
+.\.venv\Scripts\python.exe -m pip --version
+.\.venv\Scripts\python.exe -B pipeline/download.py --help
+```
+
+No third-party dependencies are needed for the current downloader. The environment is local and must not be committed.
+
+Before collecting data, verify Git's ignore rules:
+
+```powershell
+git check-ignore -v -- data/raw/links.jsonl data/raw/articles.jsonl
+git ls-files -- data/raw/
+git status --short --untracked-files=all
+git ls-files --others --exclude-standard
+```
+
+The first command must identify the `/data/raw/` ignore rule. The second must print nothing, and the last two must not list files under `data/raw/`. The last command lists untracked files eligible for ordinary addition without modifying the Git index. Do not proceed to data collection until these checks pass in the actual project repository. Files under `data/human/` must remain eligible for tracking.
+
+## Read before working
+
+1. `docs/overview.md`: scope and limits
+2. `docs/steps/README.md`: the current step. **Build only what it asks for**
+3. `docs/requirements.md`: what must be delivered, with IDs and priorities
+4. `docs/architecture.md`: components and data flow
+5. `docs/project-structure.md`: where each file goes
+6. `docs/decisions/README.md`: decisions made and open questions
+
+## Language
+
+- **Everything in the repository is in English:** code, comments, file names, documentation, commit messages, interface text, questions and answers.
+- **Talk to the author in Brazilian Portuguese.** Explanations and questions in the chat are in Portuguese; what gets written to files is in English.
+
+## Rules that must not be broken
+
+1. **Never generate the answer.** Displayed text is copied from the catalog without rewriting. Do not call LLMs to answer.
+2. **No paid services and no server.** The website is static.
+3. **No pretrained model in the product.** Pretrained models may only appear in evaluation, as a baseline.
+4. **Never train or tune anything with `data/human/test_questions.jsonl`.** It is only read in the final evaluation.
+5. **Never invent, change or delete human ratings** in `data/human/`. They are the only data that cannot be regenerated.
+6. **`pipeline/` and `site/` do not depend on each other.** They communicate only through the versioned package.
+7. **The tokenizer must give the same result in Python and JavaScript.** If one changes, change the other and run the cases in `contract/`.
+8. **Every answer shows a link to its source article.**
+9. **Every package states the license of each part:** CC BY-SA 4.0 for the model, CC BY-SA for the passages, with credit to Wikipedia. The code is GPL 3.0.
+10. **Do not publish numbers that were not measured.** Estimates must be labeled as estimates.
+
+## Languages and tools
+
+- **Pipeline:** Python, PyTorch, NumPy, mwparserfromhell, pytest, Ruff, `venv` and `pip`.
+- **Website:** plain JavaScript (ES modules), HTML and CSS. No framework, no bundler, no TypeScript. Tests with the Node.js built-in runner.
+- **Evaluation only:** sentence-transformers.
+- **Do not use:** LangChain, LlamaIndex, vector databases or web frameworks.
+- The author develops on Windows: commands must work there.
+
+Reasons and alternatives are in `docs/decisions/0014-languages-and-tools.md`.
+
+The tokenizer uses whole words. Follow the exact rules, in order, from `docs/decisions/0017-whole-word-tokenizer.md`.
+
+## Scope
+
+- **Current step:** only the unification of Japan, from 1467 to 1615 (`docs/steps/step-1-unification-of-japan.md`).
+- **Full project:** articles about Japan's past, up to 1989. No mythology, fiction or living people.
+- Build **Must** requirements first. Do not add features that are not in `docs/requirements.md`.
+- Mention the requirement ID (for example, FR-04) in commits that implement it.
+
+The full list is in `docs/decisions/0015-scope.md`.
+
+## How to work
+
+- Do only what was asked. Do not jump ahead or create empty folders.
+- Prefer the simplest solution that works. Avoid layers, classes and abstractions with no immediate use.
+- The author's computer has 8 GB of RAM and no dedicated GPU. Process large files as a stream; never load a full dump into memory.
+- Before adding a dependency, explain why the standard library is not enough and check that its license is compatible with GPL 3.0.
+- If a request conflicts with a recorded decision, say so before implementing it.
+- An architecture change needs a new record in `docs/decisions/`. Do not rewrite the old decision: mark it as superseded.
+- Do not settle an open question on your own. Present the options.
+- When finished, explain in simple terms what was done and why. The author must be able to explain every part in an interview.
+
+## Conventions
+
+- Python file names in `snake_case`.
+- Comments explain **why**; the code shows **what**.
+- Adjustable values live in `config.toml`, not scattered through the code.
+- Training uses a fixed random seed so results can be reproduced.
+- Text files are UTF-8.
+- Source files start with `SPDX-License-Identifier: GPL-3.0-only` in a comment.
+
+## What stays out of Git
+
+- `data/raw/` and `data/processed/`: large and reproducible
+- `packages/`: distributed through GitHub Releases
+- `.venv/` and Python caches: local and reproducible
+- Keys, passwords and `.env` files
+
+`data/human/` **does** go into Git.
