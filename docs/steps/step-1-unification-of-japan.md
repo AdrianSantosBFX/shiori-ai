@@ -71,6 +71,16 @@ The cleaner does not expand arbitrary Wikipedia templates. It preserves visible 
 
 **Local prototype measurement (December 27, 2026):** 150 collected articles yielded 4,987 passages (3,934,573 bytes of JSONL), with no articles lacking retained prose. All passage IDs were unique, each passage matched its corresponding cleaned paragraph and source metadata exactly, and rerunning the splitter produced identical output bytes without changing the cleaned input. The separate three-article smoke collection yielded 137 passages. These are engineering checks on the local snapshot, not retrieval quality or human review results.
 
+### Tokenization (NFR-03)
+
+`pipeline/tokenizer.py` and `site/src/tokenizer.js` expose the same `tokenize(text)` operation following [decision 0017](../decisions/0017-whole-word-tokenizer.md): NFKD normalization, removal of marks U+0300 through U+036F, lowercase, conversion of U+2019 to a straight apostrophe, removal of terminal `'s` preceded by an ASCII letter or digit, and extraction of ASCII letter/digit runs. The token list preserves order and repetitions; empty or entirely unsupported text returns an empty list. Only the search and training representation is normalized, never the displayed catalog text. Vocabulary selection and token IDs belong to later training and packaging work.
+
+Both implementations are tested against the same manually specified expected outputs in `contract/tokenizer_cases.json`. The cases are synthetic tokenizer examples, not evaluation questions. See [AGENTS.md](../../AGENTS.md) for the commands.
+
+**Local prototype measurement:** all 35 contract cases passed on Python 3.12.10 and Node.js 24.14.0. An independent streaming comparison matched the token arrays for all 4,987 catalog passages, producing 247,756 token occurrences. Three retained passages produced empty token lists; these are not removed by the tokenizer. The catalog hash remained unchanged. This measures tokenization consistency on the current snapshot, not model quality.
+
+**Known compatibility limitation:** the tested Python uses Unicode 15.0 and Node.js uses Unicode 17.0. For example, U+1CCD6 produced no tokens in Python but `a` in Node.js because the newer Unicode database defines its compatibility decomposition. The approved normalization algorithm is unchanged. Before claiming equivalence for arbitrary Unicode input, decide how to align normalization versions and extend the contract. Browser compatibility has not yet been measured.
+
 **Network 2 comes in last.** At first, the order comes from hybrid search. Network 2 is trained once there are enough ratings, and it stays only if it improves the results.
 
 Network 1 is still trained on general English Wikipedia text. A few hundred articles are not enough to learn the language.

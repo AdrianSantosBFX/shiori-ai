@@ -41,6 +41,7 @@ Not decided yet. Codex must not settle them on its own.
 | Training sample size | How much of the English Wikipedia does Network 1 need? |
 | Use of the article rating | Only for measuring quality, or also for training the order of results? |
 | "Not found" threshold | Must be tuned on validation data |
+| Unicode normalization version | The current tokenizers pass the shared contract and catalog checks, but different runtime Unicode databases can disagree on newly assigned characters. Decide whether to pin normalization to one version or explicitly define supported input limits before claiming universal equivalence. |
 
 ## How to record a new decision
 

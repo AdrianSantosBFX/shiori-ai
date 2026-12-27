@@ -4,7 +4,7 @@
 
 *Shiori* (栞) means "bookmark" in Japanese. That is what it does: it marks the right page.
 
-> **Current status:** early implementation. The provisional article collector, text cleaner and paragraph passage catalog are implemented; models and the website are still planned. There is no trained model yet. The first step covers only the unification of Japan (1467-1615).
+> **Current status:** early implementation. The provisional article collector, text cleaner, paragraph passage catalog and Python/JavaScript whole-word tokenizers are implemented; models and the website interface are still planned. There is no trained model yet. The first step covers only the unification of Japan (1467-1615).
 
 ## What it does
 
