@@ -37,6 +37,42 @@ git ls-files --others --exclude-standard
 
 The first command must identify the `/data/raw/` ignore rule. The second must print nothing, and the last two must not list files under `data/raw/`. The last command lists untracked files eligible for ordinary addition without modifying the Git index. Do not proceed to data collection until these checks pass in the actual project repository. Files under `data/human/` must remain eligible for tracking.
 
+## GitHub Flow
+
+Follow [decision 0020](docs/decisions/0020-branching-and-release-strategy.md). Do not commit or push new work directly to `main`. Start each independent change from an up-to-date `main`, with a clean working tree:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c docs/example-change
+```
+
+Use descriptive short-lived branches (`feature/FR-12-article-collection`, `fix/tokenizer-normalization`, `docs/github-flow`). If branch creation is blocked, ask the author to create it; do not bypass repository permissions.
+
+Review the changes, run the available relevant checks and stage only the files belonging to the change. For example:
+
+```powershell
+git status --short
+git diff
+git add -- AGENTS.md
+git diff --cached
+git ls-files -- data/raw/
+git commit -m "docs: clarify development instructions"
+git push -u origin docs/example-change
+```
+
+Write commit messages in English. Include the requirement ID when applicable, for example `feat(FR-12): collect full text from reviewed articles`. Never stage secrets, downloaded data, generated data or the virtual environment.
+
+Open a pull request with `main` as the base branch. Explain what changed, why, and which checks passed. Do not claim that tests passed if they were not run. Merge only after reviewing the changes and completing the available checks. After the pull request is merged:
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git branch -d docs/example-change
+```
+
+If Git refuses to delete a branch, verify that the work was merged before taking further action. Publishing a package remains a separate, evaluated release process; do not publish a model just because its code was merged.
+
 ## Read before working
 
 1. `docs/overview.md`: scope and limits
