@@ -26,6 +26,7 @@ Each file is an Architecture Decision Record (ADR): the context, the choice, the
 | [0020](0020-branching-and-release-strategy.md) | Adopt GitHub Flow and separate integration from releases | Accepted |
 | [0021](0021-prototype-first-development-and-data-curation.md) | Build a working prototype, then improve it through data curation | Accepted |
 | [0022](0022-collect-step-one-with-pinned-wikipedia-revisions.md) | Collect the step 1 catalog through the official API with pinned revisions | Accepted |
+| [0023](0023-paragraph-as-passage.md) | Use one complete paragraph per passage | Accepted |
 
 All were recorded on December 27, 2026. Records 0001 to 0012 were first written in Portuguese and translated when 0013 was accepted.
 
@@ -40,7 +41,6 @@ Not decided yet. Codex must not settle them on its own.
 | Training sample size | How much of the English Wikipedia does Network 1 need? |
 | Use of the article rating | Only for measuring quality, or also for training the order of results? |
 | "Not found" threshold | Must be tuned on validation data |
-| Passage size | A whole paragraph or a fixed number of tokens? |
 
 ## How to record a new decision
 

@@ -1,6 +1,6 @@
 # Step 1: the unification of Japan (1467–1615)
 
-**Status:** planned
+**Status:** in progress (v0.1)
 
 ## Goal
 
@@ -48,7 +48,7 @@ These are planned experimental milestones within step 1, not approved releases. 
 ## How it works
 
 1. The articles are collected with their full text and links.
-2. Each article is split into passages, which form the catalog.
+2. Each retained paragraph becomes one unchanged passage, and the passages form the catalog.
 3. Hybrid search finds the passages closest to the question.
 4. The best sentence is highlighted inside its paragraph.
 5. The answer shows the passage, the article and its link, or "not found".
@@ -63,7 +63,13 @@ The provisional candidates and collection settings live in `config.toml`. The co
 
 `pipeline/clean.py` uses the pinned `mwparserfromhell` dependency in [requirements.txt](../../requirements.txt) (MIT license; see [decision 0014](../decisions/0014-languages-and-tools.md)). It reads the complete raw collection one article at a time. The output `data/processed/articles.jsonl` preserves the source article ID, title, URL, revision, timestamp, and provisional selection status. Each article contains ordered sections with heading paths, paragraphs and internal links. The lead section has level zero and no heading. References, non-prose sections, tables, navigation and other structural markup are excluded.
 
-The cleaner does not expand arbitrary Wikipedia templates. It preserves visible literal parameters of a small set of inline templates and excludes paragraphs containing unresolved inline markup instead of presenting incomplete statements. Omitted paragraphs and articles without retained prose are counted. This conservative policy can reduce coverage and does not replace human review; it can be refined during curation. The raw data is not changed. Passage splitting remains a separate stage. See [AGENTS.md](../../AGENTS.md) for the commands and tests.
+The cleaner does not expand arbitrary Wikipedia templates. It preserves visible literal parameters of a small set of inline templates and excludes paragraphs containing unresolved inline markup instead of presenting incomplete statements. Omitted paragraphs and articles without retained prose are counted. This conservative policy can reduce coverage and does not replace human review; it can be refined during curation. The raw data is not changed. See [AGENTS.md](../../AGENTS.md) for the commands and tests.
+
+### Passage catalog
+
+`pipeline/split_passages.py` streams `data/processed/articles.jsonl` and writes `data/processed/passages.jsonl`. Following [decision 0023](../decisions/0023-paragraph-as-passage.md), each cleaned paragraph is stored unchanged, with a deterministic ID derived from its article ID, pinned revision and zero-based section and paragraph indexes. It retains the source URLs, title, section path, revision timestamp and provisional selection status. No tokenization, sentence splitting, ranking or model training happens here. Article-level and section-level links remain available in the cleaned source. The catalog is provisional and must still undergo manual review. See [AGENTS.md](../../AGENTS.md) for commands.
+
+**Local prototype measurement (December 27, 2026):** 150 collected articles yielded 4,987 passages (3,934,573 bytes of JSONL), with no articles lacking retained prose. All passage IDs were unique, each passage matched its corresponding cleaned paragraph and source metadata exactly, and rerunning the splitter produced identical output bytes without changing the cleaned input. The separate three-article smoke collection yielded 137 passages. These are engineering checks on the local snapshot, not retrieval quality or human review results.
 
 **Network 2 comes in last.** At first, the order comes from hybrid search. Network 2 is trained once there are enough ratings, and it stays only if it improves the results.
 

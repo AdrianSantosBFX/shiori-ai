@@ -4,7 +4,7 @@
 
 Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
 
-**Current status:** the step 1 collector (`pipeline/download.py`) and text cleaner (`pipeline/clean.py`) are implemented. They collect complete pinned Wikipedia revisions and produce structured, cleaned article paragraphs with section paths, links and source metadata. Passage splitting and model training are still pending. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
+**Current status:** the step 1 collector (`pipeline/download.py`), text cleaner (`pipeline/clean.py`) and passage catalog (`pipeline/split_passages.py`) are implemented. They collect complete pinned Wikipedia revisions and produce structured, cleaned article paragraphs with section paths, links and source metadata. Each retained paragraph becomes one unchanged passage. Model training is still pending. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
 
 ```
 .\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai
@@ -86,6 +86,22 @@ Verify that the generated data stays outside Git:
 ```powershell
 git ls-files -- data/raw/ data/processed/
 git check-ignore -v -- data/processed/articles.jsonl
+```
+
+## Building the passage catalog (FR-12)
+
+Follow [decision 0023](docs/decisions/0023-paragraph-as-passage.md). After cleaning, run the smoke catalog first, then the complete catalog:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pipeline.split_passages --input-folder data/processed/smoke --output-folder data/processed/smoke
+.\.venv\Scripts\python.exe -B -m pipeline.split_passages
+```
+
+The splitter reads `articles.jsonl` and writes `passages.jsonl` in the selected processed folder. One retained paragraph becomes one passage, unchanged. The passage ID uses the article ID, revision ID, zero-based section index and zero-based paragraph index. Each record retains the article and revision URLs and metadata, section path, and selection status. The output is replaced atomically and the cleaned input is never modified. This stage does not tokenize, train models, evaluate answers or approve articles. It uses only the Python standard library.
+
+```powershell
+git ls-files -- data/raw/ data/processed/
+git check-ignore -v -- data/processed/passages.jsonl
 ```
 
 ## GitHub Flow
