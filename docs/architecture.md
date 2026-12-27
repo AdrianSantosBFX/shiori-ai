@@ -65,6 +65,8 @@ text → tokens → row of each token in the table → average → vector
 
 Tokens are whole words, in lowercase and without accents ([decision 0017](decisions/0017-whole-word-tokenizer.md)).
 
+The Python and JavaScript tokenizers both expose `tokenize(text)` and are verified using the same expected outputs in `contract/tokenizer_cases.json` (NFR-03). Tokens are an intermediate search and training representation; the original catalog text is kept unchanged.
+
 It learns from pairs Wikipedia already provides:
 
 - title ↔ first paragraph;

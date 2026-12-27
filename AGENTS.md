@@ -4,7 +4,7 @@
 
 Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
 
-**Current status:** the step 1 collector (`pipeline/download.py`), text cleaner (`pipeline/clean.py`) and passage catalog (`pipeline/split_passages.py`) are implemented. They collect complete pinned Wikipedia revisions and produce structured, cleaned article paragraphs with section paths, links and source metadata. Each retained paragraph becomes one unchanged passage. Model training is still pending. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
+**Current status:** the step 1 collector (`pipeline/download.py`), text cleaner (`pipeline/clean.py`), passage catalog (`pipeline/split_passages.py`) and whole-word tokenizers (`pipeline/tokenizer.py` and `site/src/tokenizer.js`) are implemented. They collect complete pinned Wikipedia revisions and produce structured, cleaned article paragraphs with section paths, links and source metadata. Each retained paragraph becomes one unchanged passage. Model training is still pending. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
 
 ```
 .\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai
@@ -103,6 +103,20 @@ The splitter reads `articles.jsonl` and writes `passages.jsonl` in the selected 
 git ls-files -- data/raw/ data/processed/
 git check-ignore -v -- data/processed/passages.jsonl
 ```
+
+## Tokenization (NFR-03)
+
+Follow [decision 0017](docs/decisions/0017-whole-word-tokenizer.md). Call `tokenize(text)` in `pipeline/tokenizer.py` during offline processing and import `tokenize` from `site/src/tokenizer.js` in the browser. Both apply the six normalization rules in the same order and return a list of ASCII word tokens, preserving order and repetitions. They do not change the catalog, build a vocabulary, assign token IDs or train a model. No third-party dependency is needed.
+
+Both implementations must pass the same synthetic cases in `contract/tokenizer_cases.json`. Run these checks whenever either tokenizer or the contract changes:
+
+```powershell
+node --version
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+node --test tests/test_tokenizer.mjs
+```
+
+Different Unicode database versions in Python and JavaScript runtimes can disagree on new characters. The contract and the current catalog have been checked on the local runtime versions; they do not establish universal equivalence. See the tokenizer measurement in [step 1](docs/steps/step-1-unification-of-japan.md). Do not change the normalization rules or silently introduce a Unicode version policy without a recorded decision.
 
 ## GitHub Flow
 
