@@ -65,4 +65,6 @@ Any number chosen now would be a guess. The two baselines are measured first, an
 
 Version 1 is every **Must** requirement, applied to the subject of [step 1](steps/step-1-unification-of-japan.md): the unification of Japan. In one sentence: a person asks a question in the browser and gets a real passage with its source, or "not found", and the author can prove how often that works.
 
+Experimental milestones before version 1 can use a provisional catalog and may not yet satisfy every Must requirement. This does not waive any requirement for the stable release or the final evaluation. The development and curation strategy is recorded in [decision 0021](decisions/0021-prototype-first-development-and-data-curation.md).
+
 What is inside and outside the scope, and why, is in [decision 0015](decisions/0015-scope.md). The languages and tools are in [decision 0014](decisions/0014-languages-and-tools.md).

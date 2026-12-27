@@ -22,8 +22,9 @@ Each file is an Architecture Decision Record (ADR): the context, the choice, the
 | [0016](0016-gpl-3-license.md) | GPL 3.0 for the code | Accepted |
 | [0017](0017-whole-word-tokenizer.md) | Whole-word tokenizer | Accepted |
 | [0018](0018-cc-by-sa-for-the-trained-model.md) | CC BY-SA 4.0 for the trained model | Accepted |
-| [0019](0019-build-in-steps.md) | Build in steps, starting with the unification of Japan | Accepted |
+| [0019](0019-build-in-steps.md) | Build in steps, starting with the unification of Japan | Accepted, amended by 0021 |
 | [0020](0020-branching-and-release-strategy.md) | Adopt GitHub Flow and separate integration from releases | Accepted |
+| [0021](0021-prototype-first-development-and-data-curation.md) | Build a working prototype, then improve it through data curation | Accepted |
 
 All were recorded on December 27, 2026. Records 0001 to 0012 were first written in Portuguese and translated when 0013 was accepted.
 
