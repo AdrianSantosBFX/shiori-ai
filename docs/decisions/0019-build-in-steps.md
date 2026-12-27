@@ -1,6 +1,6 @@
 # 0019: Build in steps, starting with the unification of Japan
 
-**Status:** accepted on December 27, 2026
+**Status:** accepted on December 27, 2026. Amended by [0021](0021-prototype-first-development-and-data-curation.md), which defines experimental milestones before the stable version of step 1.
 
 ## Context
 The full scope, Japanese history up to 1989, is large for a first version. Two smaller starts were considered: recommending only articles, and covering only one period.

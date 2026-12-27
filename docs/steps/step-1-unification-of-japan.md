@@ -18,7 +18,20 @@ Answer questions about the unification of Japan, from the Ōnin War (1467) to th
 
 An article that crosses the dates enters if most of it is about the period.
 
-**Starting size:** 150 to 300 articles, with the list reviewed by hand. This is a planning number; how many suitable articles exist has not been measured.
+**Starting size:** a provisional catalog targeting 150 full articles. This is a planning number; how many suitable articles exist has not been measured. The initial catalog must follow the subject boundaries and retain source information, but exhaustive human review is deferred until the technical prototype works. The entire final article list must be reviewed by hand before step 1 is complete.
+
+## Development milestones
+
+Following [decision 0021](../decisions/0021-prototype-first-development-and-data-curation.md), step 1 starts with technical implementation, then shifts toward evidence-driven data curation and answer quality.
+
+| Milestone | Goal |
+|---|---|
+| v0.1 | Collect and process the provisional catalog, train Network 1, implement hybrid search and display real passages in the browser |
+| v0.2 | Use development and validation results to review the catalog and correct observed retrieval errors |
+| v0.3 | Gather human ratings and improve ranking, keeping Network 2 only if it improves validation results |
+| v1.0 | Complete manual article review, meet all Must requirements and perform the formal evaluation |
+
+These are planned experimental milestones within step 1, not approved releases. Changes after the first prototype are driven by observed errors rather than an obligation to add new features. The catalog may grow if the evidence supports it.
 
 ## Questions
 
@@ -48,7 +61,7 @@ Network 1 is still trained on general English Wikipedia text. A few hundred arti
 
 ## How it is measured
 
-About 60 test questions, written before the results are seen:
+About 60 final test questions, written and fixed before model results are seen. They must not be used during the experimental milestones, including to select or curate articles:
 
 | Kind | Number |
 |---|---|
@@ -56,7 +69,7 @@ About 60 test questions, written before the results are seen:
 | Indirect | 20 |
 | No answer in the catalog | 10 |
 
-Another set of about 30 questions is used for validation, to set weights and the "not found" threshold. The two sets never mix.
+Another set of about 30 questions is used for validation, to set weights and the "not found" threshold and investigate failures during the experimental milestones. Development questions may also be used for debugging. Neither source may include questions from the final test set. Keep the final test untouched until the stable candidate is ready for formal evaluation.
 
 Three systems answer the same questions: keyword search alone, a pretrained embedding model and Shiori. Results are shown by kind of question, because an overall average would hide the indirect ones.
 

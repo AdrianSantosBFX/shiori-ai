@@ -4,7 +4,7 @@
 
 Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
 
-**Current status:** mostly documentation. The only code is `pipeline/download.py`, which collects article introductions from the Wikipedia API. It covers Japanese history in general and is **not yet adapted to step 1**, which needs the full text of a reviewed list of articles.
+**Current status:** mostly documentation. The only code is `pipeline/download.py`, which collects article introductions from the Wikipedia API. It covers Japanese history in general and is **not yet adapted to step 1**. The next milestone is an experimental prototype with a provisional catalog targeting 150 full articles. Exhaustive human review follows the working prototype and is still required for the stable version.
 
 ```
 python pipeline/download.py --contact you@example.com --max-articles 100
@@ -115,6 +115,7 @@ The tokenizer uses whole words. Follow the exact rules, in order, from `docs/dec
 ## Scope
 
 - **Current step:** only the unification of Japan, from 1467 to 1615 (`docs/steps/step-1-unification-of-japan.md`).
+- **Current milestone:** v0.1, a working prototype with a provisional catalog targeting 150 full articles. Follow [decision 0021](docs/decisions/0021-prototype-first-development-and-data-curation.md). Keep the final test set isolated during development and curation; do not mark step 1 finished until manual review and formal evaluation are complete.
 - **Full project:** articles about Japan's past, up to 1989. No mythology, fiction or living people.
 - Build **Must** requirements first. Do not add features that are not in `docs/requirements.md`.
 - Mention the requirement ID (for example, FR-04) in commits that implement it.

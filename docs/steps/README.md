@@ -1,6 +1,6 @@
 # Steps
 
-Shiori is built in steps. Each step is a small, complete version: it works from the question to the answer, it is measured, and only then does the next one begin.
+Shiori is built in steps. Each step ends with a small, complete and measured stable version: it works from the question to the answer, and only then does the next step begin. Within a step, experimental milestones allow the technical prototype to be built before systematic data curation and quality improvements (see [decision 0021](../decisions/0021-prototype-first-development-and-data-curation.md)).
 
 | Step | Subject | What the AI does | Status |
 |---|---|---|---|
