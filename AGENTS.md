@@ -4,10 +4,10 @@
 
 Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
 
-**Current status:** mostly documentation. The only code is `pipeline/download.py`, which collects article introductions from the Wikipedia API. It covers Japanese history in general and is **not yet adapted to step 1**. The next milestone is an experimental prototype with a provisional catalog targeting 150 full articles. Exhaustive human review follows the working prototype and is still required for the stable version.
+**Current status:** the step 1 collector is implemented in `pipeline/download.py`. It resolves the configured provisional article candidates and collects complete pinned Wikipedia revisions. The collector is not yet a cleaned passage catalog, and there is no trained model. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
 
 ```
-python pipeline/download.py --contact you@example.com --max-articles 100
+.\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai
 ```
 
 Record new commands in this file as they appear.
@@ -26,6 +26,12 @@ python -m venv .venv
 
 No third-party dependencies are needed for the current downloader. The environment is local and must not be committed.
 
+Run the offline collector tests (compatible with pytest, also runnable with the standard library without installing dependencies):
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
 Before collecting data, verify Git's ignore rules:
 
 ```powershell
@@ -36,6 +42,22 @@ git ls-files --others --exclude-standard
 ```
 
 The first command must identify the `/data/raw/` ignore rule. The second must print nothing, and the last two must not list files under `data/raw/`. The last command lists untracked files eligible for ordinary addition without modifying the Git index. Do not proceed to data collection until these checks pass in the actual project repository. Files under `data/human/` must remain eligible for tracking.
+
+## Collecting step 1 articles (FR-12)
+
+Follow [decision 0022](docs/decisions/0022-collect-step-one-with-pinned-wikipedia-revisions.md). Use a real contact website or e-mail in the user agent, as in the following project URL examples. First try a small collection in a separate ignored folder:
+
+```powershell
+.\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai --max-articles 3 --folder data/raw/smoke
+```
+
+After the smoke collection succeeds, collect the default target of 150 articles:
+
+```powershell
+.\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai
+```
+
+The default output directory is `data/raw/`. A successful run saves `links.jsonl` (pinned revision list) and `articles.jsonl` (full wikitext and revision metadata). Repeat the identical command to resume without downloading completed revisions. To change the article limit or start another snapshot, use a new folder inside `data/raw/`; do not overwrite incompatible records. Do not run concurrent collections in the same folder. The target and candidate titles are in `config.toml`. A target is not an observed collection count, and every article is still provisional until manual review.
 
 ## GitHub Flow
 

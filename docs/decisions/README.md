@@ -16,7 +16,7 @@ Each file is an Architecture Decision Record (ADR): the context, the choice, the
 | [0010](0010-fixed-test-and-baselines.md) | Measure with a fixed test and baselines | Accepted |
 | [0011](0011-one-repository-organized-by-step.md) | One repository, organized by step | Accepted |
 | [0012](0012-portuguese-wikipedia-as-only-source.md) | Portuguese Wikipedia as the only source | Superseded by 0013 |
-| [0013](0013-english-as-the-project-language.md) | English as the project language | Accepted |
+| [0013](0013-english-as-the-project-language.md) | English as the project language | Accepted, amended by 0022 |
 | [0014](0014-languages-and-tools.md) | Languages and tools | Accepted |
 | [0015](0015-scope.md) | What is in and out of scope | Accepted |
 | [0016](0016-gpl-3-license.md) | GPL 3.0 for the code | Accepted |
@@ -25,6 +25,7 @@ Each file is an Architecture Decision Record (ADR): the context, the choice, the
 | [0019](0019-build-in-steps.md) | Build in steps, starting with the unification of Japan | Accepted, amended by 0021 |
 | [0020](0020-branching-and-release-strategy.md) | Adopt GitHub Flow and separate integration from releases | Accepted |
 | [0021](0021-prototype-first-development-and-data-curation.md) | Build a working prototype, then improve it through data curation | Accepted |
+| [0022](0022-collect-step-one-with-pinned-wikipedia-revisions.md) | Collect the step 1 catalog through the official API with pinned revisions | Accepted |
 
 All were recorded on December 27, 2026. Records 0001 to 0012 were first written in Portuguese and translated when 0013 was accepted.
 

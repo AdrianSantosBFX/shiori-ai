@@ -35,7 +35,7 @@ flowchart TD
 
 | Step | Input | Output |
 |---|---|---|
-| Download | Official Wikipedia copy (dump) | Raw file |
+| Download | Official Wikipedia data (pinned API revisions for the step 1 answer catalog; dump is an option for broader training) | Raw file |
 | Clean | Raw file | Text without markup, tables and references |
 | Filter | Clean text | Articles on Japanese history |
 | Split | Filtered articles | Passages with title, section and link |
@@ -45,6 +45,8 @@ flowchart TD
 | Package | Approved models and catalog | Versioned package |
 
 Network 1 can be trained on Kaggle's free GPU. The other steps run on a laptop.
+
+For the step 1 provisional catalog, [decision 0022](decisions/0022-collect-step-one-with-pinned-wikipedia-revisions.md) defines a small API-based collection of full, pinned article revisions. This collection is separate from the broader training text, whose source and sample size are still open questions.
 
 ### The size of the source
 
