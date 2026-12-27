@@ -1,6 +1,6 @@
 # 0013: English as the project language
 
-**Status:** accepted on December 27, 2026. Supersedes [0012](0012-portuguese-wikipedia-as-only-source.md) and amends [0002](0002-japanese-history-niche.md).
+**Status:** accepted on December 27, 2026. Supersedes [0012](0012-portuguese-wikipedia-as-only-source.md) and amends [0002](0002-japanese-history-niche.md). Amended by [0022](0022-collect-step-one-with-pinned-wikipedia-revisions.md), which permits the official API for the step 1 answer catalog.
 
 ## Context
 The project was planned in Portuguese: questions, answers, source and repository. Record 0012 rejected the English Wikipedia because it would require translation or a bilingual model. That objection only held while the questions were in Portuguese.

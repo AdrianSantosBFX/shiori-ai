@@ -32,7 +32,7 @@ Numbers marked *target* are goals. None has been measured yet.
 
 | ID | Requirement | Priority | Done when |
 |---|---|---|---|
-| FR-12 | Turn the Wikipedia dump into a catalog of Japanese history passages | Must | Each passage keeps its article, section and link |
+| FR-12 | Turn official English Wikipedia content into a catalog of Japanese history passages (dump or, for step 1, official API per [0022](decisions/0022-collect-step-one-with-pinned-wikipedia-revisions.md)) | Must | Each passage keeps its article, section and link |
 | FR-13 | Train Network 1 | Must | Produces the embedding table and records the settings used |
 | FR-14 | Rate answers locally with 👍, 👎 or "skip", for the passage and for the article | Must | Each rating is saved as one line, with question, passage, date and version |
 | FR-15 | Train Network 2 with the ratings | Must | Works without ratings by falling back to hybrid search |

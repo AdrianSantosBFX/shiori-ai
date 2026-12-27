@@ -55,6 +55,10 @@ These are planned experimental milestones within step 1, not approved releases. 
 
 The passages are stored in the package. With a few hundred articles the text is small, so the website does not need to read Wikipedia while answering.
 
+### Initial collection
+
+The provisional candidates and collection settings live in `config.toml`. The collector resolves the titles through the official Wikipedia API, pins the article revisions in `data/raw/links.jsonl`, and saves full wikitext in `data/raw/articles.jsonl`. Repeating the same command resumes the pinned collection instead of downloading already saved articles. This is the collection component of FR-12, not the finished passage catalog. See [decision 0022](../decisions/0022-collect-step-one-with-pinned-wikipedia-revisions.md) and the commands in [AGENTS.md](../../AGENTS.md).
+
 **Network 2 comes in last.** At first, the order comes from hybrid search. Network 2 is trained once there are enough ratings, and it stays only if it improves the results.
 
 Network 1 is still trained on general English Wikipedia text. A few hundred articles are not enough to learn the language.
