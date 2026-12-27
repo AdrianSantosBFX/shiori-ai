@@ -4,7 +4,7 @@
 
 Shiori AI answers questions about **Japanese history**, in English. It **finds** a real passage from Wikipedia, links to the article and recommends related reading. It **does not generate text**. Training is offline, in Python. Usage is in the browser, in JavaScript, with no server. It is an open source portfolio project for AI internships: clarity and explainable decisions matter more than sophistication.
 
-**Current status:** the step 1 collector is implemented in `pipeline/download.py`. It resolves the configured provisional article candidates and collects complete pinned Wikipedia revisions. The collector is not yet a cleaned passage catalog, and there is no trained model. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
+**Current status:** the step 1 collector (`pipeline/download.py`) and text cleaner (`pipeline/clean.py`) are implemented. They collect complete pinned Wikipedia revisions and produce structured, cleaned article paragraphs with section paths, links and source metadata. Passage splitting and model training are still pending. The prototype targets 150 full articles; exhaustive human review follows the working prototype and remains required for the stable version.
 
 ```
 .\.venv\Scripts\python.exe -B pipeline/download.py --contact https://github.com/AdrianSantosBFX/shiori-ai
@@ -24,9 +24,15 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B pipeline/download.py --help
 ```
 
-No third-party dependencies are needed for the current downloader. The environment is local and must not be committed.
+The downloader uses only the standard library. The cleaner requires the MIT-licensed `mwparserfromhell`, approved in [decision 0014](docs/decisions/0014-languages-and-tools.md). It parses nested MediaWiki markup more reliably than regular expressions. Use the pinned version in `requirements.txt`:
 
-Run the offline collector tests (compatible with pytest, also runnable with the standard library without installing dependencies):
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+The environment is local and must not be committed.
+
+Run the offline pipeline tests (compatible with pytest and runnable with the standard library test runner after installing the required parser):
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
@@ -58,6 +64,29 @@ After the smoke collection succeeds, collect the default target of 150 articles:
 ```
 
 The default output directory is `data/raw/`. A successful run saves `links.jsonl` (pinned revision list) and `articles.jsonl` (full wikitext and revision metadata). Repeat the identical command to resume without downloading completed revisions. To change the article limit or start another snapshot, use a new folder inside `data/raw/`; do not overwrite incompatible records. Do not run concurrent collections in the same folder. The target and candidate titles are in `config.toml`. A target is not an observed collection count, and every article is still provisional until manual review.
+
+## Cleaning step 1 articles (FR-12)
+
+After the pinned collection is complete and the parser is installed, run the cleaner from the project root. Use the separate smoke collection first:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pipeline.clean --input-folder data/raw/smoke --output-folder data/processed/smoke
+```
+
+Then process the complete collection:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m pipeline.clean
+```
+
+The cleaner streams the input one article at a time and atomically writes `data/processed/articles.jsonl` (or the selected processed folder). Each record has source metadata, ordered sections with heading paths, cleaned paragraphs, internal article links and cleaning counts. It removes references, tables, non-prose sections, file/category links and formatting. Common literal inline templates retain their source text; unsupported inline templates cause the affected paragraph to be omitted rather than inventing missing text. This conservative choice can reduce coverage and must be considered during curation. The cleaner reports omitted paragraphs and articles without retained prose. It does not modify `data/raw/`, split passages, train models or approve articles. Its settings live in `config.toml`.
+
+Verify that the generated data stays outside Git:
+
+```powershell
+git ls-files -- data/raw/ data/processed/
+git check-ignore -v -- data/processed/articles.jsonl
+```
 
 ## GitHub Flow
 

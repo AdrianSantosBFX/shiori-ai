@@ -1,0 +1,2 @@
+# MIT-licensed MediaWiki markup parser (ADR 0014).
+mwparserfromhell==0.7.3

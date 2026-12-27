@@ -36,7 +36,7 @@ flowchart TD
 | Step | Input | Output |
 |---|---|---|
 | Download | Official Wikipedia data (pinned API revisions for the step 1 answer catalog; dump is an option for broader training) | Raw file |
-| Clean | Raw file | Text without markup, tables and references |
+| Clean | Raw file | Ordered sections and paragraphs, internal links and pinned source metadata, without markup, tables or references |
 | Filter | Clean text | Articles on Japanese history |
 | Split | Filtered articles | Passages with title, section and link |
 | Train Network 1 | English Wikipedia text | Embedding table |
