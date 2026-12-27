@@ -230,3 +230,22 @@ candidate_titles = [
     "Amari Torayasu",
     "Itagaki Nobukata",
 ]
+
+[cleaning]
+input_dir = "data/raw"
+output_dir = "data/processed"
+excluded_sections = [
+    "See also", "References", "Reference", "Notes", "Footnotes",
+    "Notes and references", "References and notes", "Citations",
+    "Sources", "Bibliography", "Works cited", "Further reading", "External links",
+]
+excluded_tags = [
+    "ref", "references", "table", "gallery", "imagemap", "math",
+    "timeline", "score", "syntaxhighlight", "source", "style", "script",
+    "categorytree", "mapframe", "maplink", "includeonly", "noinclude",
+]
+citation_templates = [
+    "sfn", "sfnp", "sfnm", "harv", "harvnb", "harvp", "harvtxt", "harvcol",
+    "efn", "refn", "r", "rp", "citation", "citation needed", "cn",
+    "reflist", "notelist", "refbegin", "refend", "clarify", "verification needed",
+]
